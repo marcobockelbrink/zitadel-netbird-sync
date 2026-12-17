@@ -1,15 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["github>marcobockelbrink/renovate-config"],
-  "hostRules": [
-    {
-      "description": "The Chainguard base images need a login; the values are repository secrets in the Mend developer portal",
-      "matchHost": "cgr.dev",
-      "hostType": "docker",
-      "username": "{{ secrets.CGR_USERNAME }}",
-      "password": "{{ secrets.CGR_PASSWORD }}"
-    }
-  ],
   "packageRules": [
     {
       "description": "Chainguard rebuilds its images almost daily, so a digest would never reach the shared three-day minimum age",
