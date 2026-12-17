@@ -127,7 +127,7 @@ Every release publishes `ghcr.io/marcobockelbrink/zitadel-netbird-sync`.
 - **Tags:** `x.y.z`, `x.y` and `latest`. For production pin the version and its
   digest.
 - **Platforms:** `linux/amd64` and `linux/arm64`.
-- **Contents:** the binary on a distroless base. No shell, no package manager.
+- **Contents:** the binary on a Chainguard `static` base. No shell, no package manager.
 - **Runtime:** user `65532`, no ports, no writable file system needed.
 
 The image runs anywhere a container runs: Docker, Kubernetes, Nomad or a
@@ -244,6 +244,10 @@ go test -race ./...
 ```
 
 The tool has no dependencies outside the Go standard library.
+
+The `Dockerfile` uses Chainguard base images from a registry that needs a
+login. To build the image without access to it, replace both `FROM` lines with
+any Go builder and a static, non-root base image.
 
 ## License
 

@@ -1,7 +1,9 @@
 # zitadel-netbird-sync
 
 Small Go service that mirrors Zitadel projects and their members into NetBird
-groups. Public repository: nothing in it may point to a specific organization.
+groups. Public repository: nothing in it may point to a specific organization,
+with one deliberate exception: the base images come from the Chainguard
+registry `cgr.dev/bwi.de` (login via the `CGR_USERNAME`/`CGR_PASSWORD` secrets).
 
 ## Commands
 
@@ -10,7 +12,7 @@ go test -race -count=1 ./...   # all tests
 go vet ./... && gofmt -l .     # must print nothing
 go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0 run ./...   # rules in .golangci.yml, version as in ci.yml
 go run golang.org/x/vuln/cmd/govulncheck@v1.8.0 ./...
-docker build -t zns:local .
+docker build -t zns:local .                     # needs `docker login cgr.dev` first
 ```
 
 ## Layout
@@ -33,6 +35,9 @@ docker build -t zns:local .
 - **No personal data or secrets in logs or errors.** Log NetBird user IDs and
   group names, never email addresses, tokens or response bodies.
 - **GitHub Actions are pinned by commit hash** with the version as a comment.
+- **Base images are Chainguard only** (`cgr.dev/bwi.de/...`), pinned by digest.
+  The toolchain line in `go.mod` does not reach the image; check `go version`
+  on the built binary.
 
 ## Working here
 
