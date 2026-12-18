@@ -27,7 +27,7 @@ it works on NetBird Cloud and self-hosted alike.
 - **Runs continuously or once.** A built-in interval, or a single run for a
   cron job or a pipeline.
 - **Stateless.** No database, no volume; every run compares both sides afresh.
-- **Small and plain.** One static binary, Go standard library only, a 3 MB
+- **Small and plain.** One static binary, Go standard library only, a 10 MB
   container image for `amd64` and `arm64` that runs as an unprivileged user.
 - **Structured logs.** JSON lines without email addresses or tokens.
 - **Verifiable releases.** Images carry a signed build provenance attestation.
